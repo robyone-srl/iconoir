@@ -1,0 +1,102 @@
+/* Prefix "icnp-": iconoir.css styles every class starting with "iconoir-". */
+.icnp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.icnp-preview {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.icnp-preview:empty {
+  display: none;
+}
+
+.icnp-dialog {
+  box-sizing: border-box;
+  width: min(900px, 94vw);
+  height: min(700px, 88vh);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: #1d2327;
+  box-shadow: 0 5px 30px rgb(0 0 0 / 40%);
+}
+
+.icnp-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.icnp-dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.icnp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid #dcdcde;
+}
+
+.icnp-bar input[type='search'] {
+  flex: 1 1 220px;
+}
+
+.icnp-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  align-content: start;
+  gap: 4px;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.icnp-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 92px;
+  padding: 12px 4px 4px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 92px;
+}
+
+.icnp-icon[hidden] {
+  display: none;
+}
+
+.icnp-icon i {
+  flex: none;
+  font-size: 32px;
+}
+
+.icnp-icon:hover,
+.icnp-icon:focus-visible,
+.icnp-icon[aria-pressed='true'] {
+  border-color: #2271b1;
+  outline: none;
+  background: #f0f6fc;
+  color: #135e96;
+}
+
+.icnp-icon:focus-visible {
+  box-shadow: 0 0 0 1px #2271b1;
+}

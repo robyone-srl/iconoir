@@ -16,14 +16,16 @@ Questo fork, rispetto alla repository originale, contiene le seguenti icone:
 1. Piede: `iconoir-foot`
 1. Osso: `iconoir-bone`
 
+Contiene anche il [plugin WordPress](./packages/iconoir-wordpress) per scegliere le icone dal backend.
+
 ## Come allineare il fork alla repository originale
 
 Effettua il merge del ramo "upstream/main" nel ramo "origin/main". Se ci sono conflitti nei file CSS generati, accetta pure quelli in arrivo.
 
 È necessario ricompilare i file CSS per includere le icone personalizzate. Con una console nella root della repository, esegui i seguenti comandi.
 ```
-npm install
-npm run build css
+pnpm install
+pnpm run build css
 ```
 
 ## React

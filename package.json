@@ -39,6 +39,7 @@
   ],
   "scripts": {
     "build": "node ./bin/build/index.js",
+    "postbuild": "node ./packages/iconoir-wordpress/build.js",
     "lint": "eslint .",
     "lint:fix": "pnpm run lint --fix",
     "prepublish-all": "node ./bin/prepublish.js"
