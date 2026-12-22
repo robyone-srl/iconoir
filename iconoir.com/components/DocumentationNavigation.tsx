@@ -1,38 +1,134 @@
+import type { DocumentationItem } from '../lib/docs';
 import { NavArrowUp } from 'iconoir-react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
 import styled from 'styled-components';
-import { DocumentationItem } from '../pages/docs/[...slug]';
 import { media } from '../lib/responsive';
+
+const HeaderItemIcon = styled.div<{ $active?: boolean }>`
+  display: flex;
+  margin-left: auto;
+  transition: transform 0.25s;
+  transform: rotate(${(props) => (props.$active ? 0 : 180)}deg);
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+  ${media.lg} {
+    display: none;
+  }
+`;
+
+const ChildrenContainer = styled.div<{ $expanded?: boolean }>`
+  display: ${(props) => (props.$expanded ? 'flex' : 'none')};
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+  ${media.lg} {
+    display: flex;
+  }
+`;
+
+const HeaderItem = styled.div`
+  display: flex;
+  align-items: center;
+  padding: 14px 10px 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: var(--cursor-pointer);
+  &:first-child {
+    padding-top: 0;
+  }
+  ${media.lg} {
+    padding: 28px 10px 8px;
+    cursor: var(--cursor);
+    pointer-events: none;
+  }
+`;
+
+const NavigationItem = styled.a<{ $active?: boolean }>`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.3;
+  text-decoration: none;
+  color: ${(props) => (props.$active ? 'var(--black)' : 'var(--text)')};
+  font-weight: ${(props) => (props.$active ? 500 : 400)};
+  background: ${(props) => (props.$active ? 'var(--band)' : 'transparent')};
+  transition:
+    background 0.15s,
+    color 0.15s;
+  &:hover {
+    color: var(--black);
+    background: var(--band);
+  }
+`;
+
+const NavigationItemLabel = styled.span`
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+`;
+
+function activeSectionTitles(
+  items: DocumentationItem[],
+  activePath: string,
+  pathPrefix?: string[],
+) {
+  const normalized = activePath.replace((pathPrefix || []).join('/'), '');
+
+  return items
+    .filter((item) => {
+      return (
+        normalized === item.path
+        || item.children?.some((child) => {
+          return activePath.startsWith(
+            [item.path, child.path].filter(Boolean).join('/'),
+          );
+        })
+      );
+    })
+    .map((item) => item.title);
+}
 
 export interface DocumentationNavigationProps {
   documentationItems: DocumentationItem[];
   pathPrefix?: string[];
 }
+
 export function DocumentationNavigation({
   documentationItems,
   pathPrefix,
 }: DocumentationNavigationProps) {
   const router = useRouter();
   const activePath = router.asPath.replace('/docs/', '');
-  const [expandedTitles, setExpandedTitles] = React.useState<string[]>([]);
+
+  // Derived during render so the server HTML already has the active section
+  // open; an effect alone left every section collapsed until hydration.
+  const activeTitles = React.useMemo(
+    () => activeSectionTitles(documentationItems, activePath, pathPrefix),
+    [documentationItems, activePath, pathPrefix],
+  );
+
+  const [expandedTitles, setExpandedTitles] = React.useState(activeTitles);
+  const activeKey = activeTitles.join('|');
 
   React.useEffect(() => {
-    const expandedItems = documentationItems.filter((item) => {
-      const normalized = activePath.replace((pathPrefix || []).join('/'), '');
-
-      return (
-        normalized === item.path ||
-        item.children?.some((child) => {
-          return activePath.startsWith(
-            [item.path, child.path].filter(Boolean).join('/'),
-          );
-        })
-      );
-    });
-    setExpandedTitles(expandedItems.map((item) => item.title));
-  }, [activePath, pathPrefix, documentationItems]);
+    setExpandedTitles(activeKey ? activeKey.split('|') : []);
+  }, [activeKey]);
 
   return (
     <>
@@ -57,10 +153,10 @@ export function DocumentationNavigation({
                   });
                 }}
               >
+                {documentationItem.title}
                 <HeaderItemIcon $active={active}>
                   <NavArrowUp />
                 </HeaderItemIcon>
-                {documentationItem.title}
               </HeaderItem>
               <ChildrenContainer $expanded={active}>
                 <DocumentationNavigation
@@ -81,13 +177,15 @@ export function DocumentationNavigation({
               legacyBehavior
               key={documentationItem.path}
             >
-              <NavigationItem as={'a'} $active={activePath === path}>
+              <NavigationItem $active={activePath === path}>
                 <span>{documentationItem.title}</span>
-                {documentationItem.label ? (
-                  <NavigationItemLabel>
-                    {documentationItem.label}
-                  </NavigationItemLabel>
-                ) : null}
+                {documentationItem.label
+                  ? (
+                      <NavigationItemLabel>
+                        {documentationItem.label}
+                      </NavigationItemLabel>
+                    )
+                  : null}
               </NavigationItem>
             </Link>
           );
@@ -96,87 +194,3 @@ export function DocumentationNavigation({
     </>
   );
 }
-
-const HeaderItemIcon = styled.div<{ $active?: boolean }>`
-  font-size: 13px;
-  transition: transform 0.25s linear;
-  transform: rotate(${(props) => (props.$active ? 180 : 0)}deg);
-  margin-right: 7px;
-  position: relative;
-  top: 6px;
-  svg {
-    display: block;
-  }
-  ${media.lg} {
-    display: none;
-  }
-`;
-const ChildrenContainer = styled.div<{ $expanded?: boolean }>`
-  display: ${(props) => (props.$expanded ? 'block' : 'none')};
-  ${media.lg} {
-    display: block;
-  }
-`;
-const HeaderItem = styled.div`
-  padding: 10px 30px;
-  font-size: 15px;
-  line-height: 19px;
-  color: var(--g0);
-  font-weight: 700;
-  display: flex;
-  align-items: baseline;
-  cursor: pointer;
-  ${media.lg} {
-    padding: 22px 45px;
-    cursor: default;
-    pointer-events: none;
-    &:not(:first-child) {
-      margin-top: 10px;
-    }
-  }
-`;
-const NavigationItem = styled.div<{ $active?: boolean }>`
-  padding: 12px 12px 12px 75px;
-  transition:
-    background 0.1s linear,
-    color 0.1s linear;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 14.5px;
-  letter-spacing: -0.02em;
-  color: var(--g1);
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  span {
-    font-weight: 500;
-  }
-  > :not(:last-child) {
-    margin-right: 14px;
-  }
-  &:hover,
-  ${(props) => (props.$active ? '&' : '&.noop')} {
-    color: var(--g0);
-    text-decoration: underline;
-  }
-  ${(props) => (props.$active ? 'span' : '&.noop')} {
-    font-weight: 700;
-  }
-  ${media.lg} {
-    padding: 12px 12px 12px 65px;
-  }
-`;
-const NavigationItemLabel = styled.span`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 11px;
-  line-height: 17.6px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--g1);
-  background: var(--g5);
-`;

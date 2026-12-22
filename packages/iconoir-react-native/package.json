@@ -1,24 +1,30 @@
 {
   "name": "iconoir-react-native",
-  "version": "7.9.0",
-  "description": "React Native library for Iconoir, the biggest open source icon library with tons of free icons.",
-  "keywords": [
-    "icons",
-    "svg",
-    "library",
-    "react-native"
-  ],
+  "version": "7.12.2",
+  "description": "React Native components for Iconoir: 1,300+ free, open source (MIT) SVG icons with solid variants, built on react-native-svg.",
+  "license": "MIT",
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/iconoir"
+  },
   "homepage": "https://iconoir.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/iconoir-icons/iconoir.git",
     "directory": "packages/iconoir-react-native"
   },
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/iconoir"
-  },
-  "license": "MIT",
+  "keywords": [
+    "icons",
+    "icon-library",
+    "svg-icons",
+    "free-icons",
+    "open-source",
+    "iconoir",
+    "svg",
+    "react-native",
+    "react-native-icons",
+    "expo"
+  ],
   "sideEffects": false,
   "exports": {
     ".": {
@@ -35,17 +41,17 @@
     }
   },
   "main": "dist/index.js",
-  "module": "dist/esm/index.js",
+  "module": "dist/esm/index.mjs",
   "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
-  "devDependencies": {
-    "@types/react": "^18.2.45",
-    "react-native-svg": "^13.14.0"
-  },
   "peerDependencies": {
-    "react": "^16.8.6 || ^17 || ^18",
-    "react-native": ">=0.50.0"
+    "react": "18 || 19",
+    "react-native": ">=0.78.0",
+    "react-native-svg": "^15.12.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17"
   }
 }

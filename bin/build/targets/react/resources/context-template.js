@@ -1,4 +1,4 @@
-const template = (native) => {
+function template(native) {
   const useClientDirective = native ? '' : '"use client";';
 
   const imports = [
@@ -11,8 +11,8 @@ ${useClientDirective}
 ${imports}
 
 type IconoirContextValue = Partial<${
-    native ? 'SvgProps' : 'React.SVGProps<SVGSVGElement>'
-  }>;
+  native ? 'SvgProps' : 'React.SVGProps<SVGSVGElement>'
+}>;
 
 export const IconoirContext = React.createContext<IconoirContextValue>({});
 
@@ -25,11 +25,13 @@ export interface IconoirProviderProps {
 
 export function IconoirProvider({ iconProps, children }: IconoirProviderProps) {
   return (
-    <IconoirContext.Provider value={iconProps || {}} children={children} />
+    <IconoirContext.Provider value={iconProps || {}}>
+      {children}
+    </IconoirContext.Provider>
   );
 }
 `;
-};
+}
 
 export default template;
 

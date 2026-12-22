@@ -1,9 +1,59 @@
 import React from 'react';
 import styled from 'styled-components';
-import { PraiseItem } from './PraiseItem';
 import { media } from '../lib/responsive';
+import { PraiseItem } from './PraiseItem';
 
 const NUM_PRAISE_ITEMS = 3;
+
+const Container = styled.div`
+  /* Bleed into the page margin so cards scroll edge to edge. */
+  margin: 40px calc(var(--gutter) * -1) 0;
+  padding: 0 var(--gutter);
+  ${media.sm} {
+    margin-top: 56px;
+  }
+  scroll-snap-type: x mandatory;
+  overflow-x: scroll;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  ${media.xl} {
+    margin: 56px 0 0;
+    padding: 0;
+    gap: 16px;
+    overflow-x: visible;
+  }
+`;
+
+const Indicator = styled.div`
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+  transition: background 0.25s linear;
+  &.active {
+    background: var(--black);
+  }
+`;
+
+const IndicatorContainer = styled.div`
+  margin: 40px auto 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  > :not(:last-child) {
+    margin-right: 14px;
+  }
+  ${media.xl} {
+    display: none;
+  }
+`;
 
 export function Praise() {
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -16,11 +66,10 @@ export function Praise() {
           const currentScrollLeft = containerRef.current.scrollLeft;
           const totalScroll = containerRef.current.scrollWidth;
           const interval = totalScroll / NUM_PRAISE_ITEMS;
-          const currentIndex =
-            currentScrollLeft >=
-            containerRef.current.scrollWidth - window.innerWidth - 100
-              ? indicatorContainerRef.current.children.length - 1
-              : Math.round(currentScrollLeft / interval);
+
+          const currentIndex = currentScrollLeft >= containerRef.current.scrollWidth - window.innerWidth - 100
+            ? indicatorContainerRef.current.children.length - 1
+            : Math.round(currentScrollLeft / interval);
 
           for (
             let i = 0;
@@ -51,112 +100,56 @@ export function Praise() {
     <>
       <Container ref={containerRef}>
         <PraiseItem
-          name={'Riccardo Suardi'}
-          position={'Nibol CEO'}
-          description={
+          name="Riccardo Suardi"
+          position="Nibol CEO"
+          description={(
             <>
               In Nibol we decided to use Iconoir to speed up the design process.
               We want to focus on the product and let Iconoir help us with the
               design.
             </>
-          }
-          imageUrl={'./riccardo-suardi.png'}
-          logoUrl={'./nibol-logo.svg'}
-          logoLink={'https://www.nibol.com/'}
-          logoAlt={'Nibol Logo'}
+          )}
+          imageUrl="./riccardo-suardi.png"
+          logoUrl="./nibol-logo.svg"
+          logoLink="https://www.nibol.com/"
+          logoAlt="Nibol Logo"
         />
         <PraiseItem
-          name={'Fabrizio Rinaldi'}
-          position={'Mailbrew and Typefully founder'}
-          description={
+          name="Fabrizio Rinaldi"
+          position="Mailbrew and Typefully founder"
+          description={(
             <>
-              There's no shortage of icon packs, and yet I always find myself
+              There&apos;s no shortage of icon packs, and yet I always find myself
               browsing iconoir. I love the style and attention to detail, and
               how easy it is to grab the perfect icons for my projects.
             </>
-          }
-          imageUrl={'./fabrizio-rinaldi.png'}
-          logoUrl={'./typefully-logo.png'}
-          logoLink={'https://typefully.com/'}
-          logoAlt={'Typefully Logo'}
+          )}
+          imageUrl="./fabrizio-rinaldi.png"
+          logoUrl="./typefully-logo.png"
+          logoLink="https://typefully.com/"
+          logoAlt="Typefully Logo"
         />
         <PraiseItem
-          name={'Chris Messina'}
-          position={'Entrepreneur and # inventor'}
-          description={
+          name="Chris Messina"
+          position="Entrepreneur and # inventor"
+          description={(
             <>
-              It's the tiny details that determine the degree of delight your
+              It&apos;s the tiny details that determine the degree of delight your
               customers experience from your product. Adopting Iconoir icons
-              will easily boost your app's delight by a factor of 10!
+              will easily boost your app&apos;s delight by a factor of 10!
             </>
-          }
-          imageUrl={'./chris-messina.png'}
-          logoUrl={'./twitter-logo.png'}
-          logoLink={'https://twitter.com/chrismessina'}
-          logoAlt={'Twitter Logo'}
+          )}
+          imageUrl="./chris-messina.png"
+          logoUrl="./twitter-logo.png"
+          logoLink="https://twitter.com/chrismessina"
+          logoAlt="Twitter Logo"
         />
       </Container>
       <IndicatorContainer ref={indicatorContainerRef}>
-        <Indicator className={'active'} />
+        <Indicator className="active" />
         <Indicator />
         <Indicator />
       </IndicatorContainer>
     </>
   );
 }
-
-const Container = styled.div`
-  max-width: 100%;
-  margin: 0 -30px;
-  padding: 0 30px;
-  scroll-snap-type: x mandatory;
-  overflow-x: scroll;
-  scrollbar-width: none;
-  display: flex;
-  align-items: flex-start;
-  flex-direction: row;
-  > :not(:last-child) {
-    margin-right: 20px;
-  }
-  &::-webkit-scrollbar {
-    display: none;
-  }
-  > :last-child {
-    padding-right: 30px;
-  }
-
-  ${media.xl} {
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-    overflow-x: visible;
-    > :not(:last-child) {
-      margin-right: 48px;
-    }
-    > :last-child {
-      padding-right: 0;
-    }
-  }
-`;
-const Indicator = styled.div`
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gray);
-  transition: background 0.25s linear;
-  &.active {
-    background: var(--black);
-  }
-`;
-const IndicatorContainer = styled.div`
-  margin: 40px auto 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  > :not(:last-child) {
-    margin-right: 14px;
-  }
-  ${media.xl} {
-    display: none;
-  }
-`;

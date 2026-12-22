@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { EOL } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,10 +19,9 @@ export default async (ctx, target) => {
     const variantCssContent = [header];
 
     const cssTarget = (icon, suffixed) => {
-      const iconName =
-        suffixed && variant !== ctx.global.defaultVariant
-          ? icon.nameVariant
-          : icon.name;
+      const iconName = suffixed && variant !== ctx.global.defaultVariant
+        ? icon.nameVariant
+        : icon.name;
 
       return `.iconoir-${iconName}::before`;
     };
@@ -30,10 +30,9 @@ export default async (ctx, target) => {
       const fileContent = await fs.readFile(icon.path, 'utf8');
 
       const transformedContent = fileContent
-        .replace(/\r\n/g, '')
-        .replace(/\n/g, '')
-        .replace(/(width|height)="[0-9]+px"/g, '')
-        .replace(/[ ]+/g, ' ');
+        .replaceAll(EOL, '')
+        .replace(/(width|height)="\d+px"/g, '')
+        .replace(/ +/g, ' ');
 
       const cssContent = `{mask-image:url('data:image/svg+xml;charset=utf-8,${transformedContent}');-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,${transformedContent}');}`;
 

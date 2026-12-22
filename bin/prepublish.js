@@ -1,9 +1,10 @@
-import { updateYamlKey } from '@atomist/yaml-updater';
+/* eslint-disable no-console */
+
 import fs from 'node:fs';
 import path from 'node:path';
+import process from 'node:process';
+import { updateYamlKey } from '@atomist/yaml-updater';
 import semver from 'semver';
-
-const PACKAGE_BASE = '';
 
 const newVersion = semver.valid(semver.coerce(process.env.TAG_NAME));
 console.info('New version is %s', newVersion);
@@ -15,22 +16,19 @@ if (!newVersion) {
 publishNpmPackage('iconoir');
 publishNpmPackage('iconoir-react');
 publishNpmPackage('iconoir-react-native');
+publishNpmPackage('iconoir-solid-js');
 publishNpmPackage('iconoir-vue');
 publishPubPackage('iconoir-flutter');
 
 function publishNpmPackage(name) {
   console.info('Publishing %s', name);
 
-  const packageJsonPath =
-    name === 'iconoir'
-      ? 'package.json'
-      : path.join('packages', name, 'package.json');
+  const packageJsonPath = name === 'iconoir'
+    ? 'package.json'
+    : path.join('packages', name, 'package.json');
+
   const contents = JSON.parse(fs.readFileSync(packageJsonPath).toString());
   contents.version = newVersion;
-
-  if (PACKAGE_BASE) {
-    contents.name = `${PACKAGE_BASE}/${name}`;
-  }
 
   fs.writeFileSync(packageJsonPath, JSON.stringify(contents, undefined, 2));
   console.info('package.json updated');

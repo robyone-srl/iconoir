@@ -1,6 +1,15 @@
+import { normalize } from 'node:path';
 import ts from 'typescript';
 
+/**
+ *
+ * @param {string} path
+ * @param {string} content
+ * @param {object} options
+ */
 export function getDts(path, content, options) {
+  options = ts.convertCompilerOptionsFromJson(options, '').options;
+
   let output;
 
   const host = ts.createCompilerHost(options);
@@ -8,7 +17,8 @@ export function getDts(path, content, options) {
   const _readFile = host.readFile;
 
   host.readFile = (filename) => {
-    if (filename === path) return content;
+    if (normalize(filename) === path)
+      return content;
 
     return _readFile(filename);
   };
@@ -16,7 +26,8 @@ export function getDts(path, content, options) {
   const dtsFilename = path.replace(/\.(m|c)?(ts|js)x?$/, '.d.$1ts');
 
   host.writeFile = (filename, contents) => {
-    if (filename === dtsFilename) output = contents;
+    if (normalize(filename) === dtsFilename)
+      output = contents;
   };
 
   const program = ts.createProgram([path], options, host);
@@ -32,6 +43,7 @@ export function getDts(path, content, options) {
         diagnostic.file,
         diagnostic.start,
       );
+
       const message = ts.flattenDiagnosticMessageText(
         diagnostic.messageText,
         '\n',

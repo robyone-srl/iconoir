@@ -1,6 +1,8 @@
-import Document, {
+import type {
   DocumentContext,
   DocumentInitialProps,
+} from 'next/document';
+import Document, {
   Head,
   Html,
   Main,
@@ -40,16 +42,24 @@ export default class IconoirDocument extends Document {
 
   render() {
     return (
-      <Html>
+      <Html lang="en">
         <Head>
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link
             rel="preconnect"
             href="https://fonts.gstatic.com"
-            crossOrigin={'anonymous'}
+            crossOrigin="anonymous"
+          />
+          {/* Self-hosted official Inter build: Google Fonts strips the cv alternates. */}
+          <link
+            rel="preload"
+            href="/fonts/InterVariable.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
           />
           <link
-            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
             rel="stylesheet"
           />
         </Head>

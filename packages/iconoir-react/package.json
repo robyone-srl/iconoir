@@ -1,24 +1,30 @@
 {
   "name": "iconoir-react",
-  "version": "7.9.0",
-  "description": "React library for Iconoir, the biggest open source icon library with tons of free icons.",
-  "keywords": [
-    "icons",
-    "svg",
-    "library",
-    "react"
-  ],
+  "version": "7.12.2",
+  "description": "React components for Iconoir: 1,300+ free, open source (MIT) SVG icons with solid variants. Tree-shakable, typed, customizable size, color and stroke.",
+  "license": "MIT",
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/iconoir"
+  },
   "homepage": "https://iconoir.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/iconoir-icons/iconoir.git",
     "directory": "packages/iconoir-react"
   },
-  "funding": {
-    "type": "opencollective",
-    "url": "https://opencollective.com/iconoir"
-  },
-  "license": "MIT",
+  "keywords": [
+    "icons",
+    "icon-library",
+    "svg-icons",
+    "free-icons",
+    "open-source",
+    "iconoir",
+    "svg",
+    "react",
+    "react-icons",
+    "react-component"
+  ],
   "sideEffects": false,
   "exports": {
     ".": {
@@ -40,10 +46,10 @@
   "files": [
     "dist"
   ],
-  "devDependencies": {
-    "@types/react": "^18.2.45"
-  },
   "peerDependencies": {
-    "react": "^16.8.6 || ^17 || ^18"
+    "react": "18 || 19"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17"
   }
 }
